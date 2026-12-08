@@ -51,8 +51,8 @@ public abstract class JCommanderContainer {
 		jc.addCommand("listfonts", commandListFonts);
 		try {
 			jc.parse(args);
-		} catch (ParameterException pe) {
-			System.err.println(pe.getMessage());
+		} catch (ParameterException ex) {
+			System.err.println(ex.getMessage());
 			jc.usage();
 			System.exit(1);
 		}
