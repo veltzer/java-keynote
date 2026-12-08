@@ -15,6 +15,7 @@ import com.itextpdf.text.pdf.BaseFont;
 import com.itextpdf.text.pdf.PdfPCell;
 import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfWriter;
+import com.itextpdf.text.DocumentException;
 
 public class Creator {
 	private Document d;
@@ -47,7 +48,7 @@ public class Creator {
 		if (config.getFullCompressin()) {
 		try {
 			writer.setFullCompression();
-			} catch (Exception e) {
+			} catch (DocumentException e) {
 				 throw new RuntimeException(e);
 			}
 		}

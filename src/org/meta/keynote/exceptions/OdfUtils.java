@@ -6,6 +6,8 @@ import org.odftoolkit.simple.PresentationDocument;
 import org.odftoolkit.simple.draw.FrameRectangle;
 
 public abstract class OdfUtils {
+	// newPresentationDocument() declares Exception
+	@SuppressWarnings("checkstyle:IllegalCatch")
 	public static PresentationDocument createPresentation() {
 		try {
 			PresentationDocument pd = PresentationDocument.newPresentationDocument();
@@ -14,6 +16,8 @@ public abstract class OdfUtils {
 			throw new RuntimeException(e);
 		}
 	}
+	// PresentationDocument.save() declares Exception
+	@SuppressWarnings("checkstyle:IllegalCatch")
 	public static void save(PresentationDocument pd, String file) {
 		try {
 			pd.save(file);

@@ -11,11 +11,30 @@ public abstract class JCommanderContainer {
 		private boolean help;
 	}
 	private static CommandMain commandMain;
+	private static CommandProcess commandProcess;
+	private static CommandListFonts commandListFonts;
+	private static JCommander jc;
 	public static CommandMain getCommandMain() {
 		return commandMain;
 	}
+	@Parameters(commandDescription = "Transform xml file to pdf")
+	public static class CommandProcess {
+		@Parameter(names = "--input", description = "XML Input file name", required = true)
+		private String input;
+		@Parameter(names = "--output", description = "PDF Ouput file name", required = true)
+		private String output;
+		public String getInput() {
+			return input;
+		}
+		public String getOutput() {
+			return output;
+		}
+	}
 	public static CommandProcess getCommandProcess() {
 		return commandProcess;
+	}
+	@Parameters(commandDescription = "List all fonts")
+	public static class CommandListFonts {
 	}
 	public static CommandListFonts getCommandListFonts() {
 		return commandListFonts;
@@ -23,25 +42,6 @@ public abstract class JCommanderContainer {
 	public static JCommander getJc() {
 		return jc;
 	}
-	@Parameters(commandDescription = "Transform xml file to pdf")
-	public static class CommandProcess {
-		@Parameter(names = "--input", description = "XML Input file name", required = true)
-		private String input;
-		public String getInput() {
-			return input;
-		}
-		@Parameter(names = "--output", description = "PDF Ouput file name", required = true)
-		private String output;
-		public String getOutput() {
-			return output;
-		}
-	}
-	private static CommandProcess commandProcess;
-	@Parameters(commandDescription = "List all fonts")
-	public static class CommandListFonts {
-	}
-	private static CommandListFonts commandListFonts;
-	private static JCommander jc;
 	public static void process(String[] args) {
 		commandMain = new CommandMain();
 		jc = new JCommander(commandMain);
